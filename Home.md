@@ -8,13 +8,13 @@ Exchanges rates are downloaded from the Web.
 
 ### BNF notation of grammar
 
-`program ​= { functionDefinition } .
+* program ​= { functionDefinition } .
 
-functionDefinition ​= "function" id "(" parameters ")" statementBlock . 
-parameters ​= [ id { "," id } ] . 
-arguments ​= [ assignable [castOp] { "," assignable [castOp] } ] . 
-statementBlock​ = "{" { instructions } "}" . 
-instructions = ifStatement   | returnStatement | whileStatement |  
+* functionDefinition ​= "function" id "(" parameters ")" statementBlock . 
+* parameters ​= [ id { "," id } ] . 
+* arguments ​= [ assignable [castOp] { "," assignable [castOp] } ] . 
+* statementBlock​ = "{" { instructions } "}" . 
+* instructions = ifStatement   | returnStatement | whileStatement |  
                initStatement | assignStatement | functionCall   |    
                breakCommand  | continueCommand | statementBlock `
 
@@ -22,35 +22,35 @@ instructions = ifStatement   | returnStatement | whileStatement |
 
 
 
-ifStatement ​= "if" "(" generalCond ")" statementBlock [ "else" statementBlock]. 
-returnStatement ​= "return" assignable ";" . 
-whileStatement​ = "while" "(" generalCond ")" statementBlock . 
-initStatement​ = type id [ assignmentOp assignable ] ";" . 
-assignStatement​ = id assignmentOp assignable ";" . 
-functionCall ​= id "(" arguments ")" ";" .
-breakCommand = "break" ";" .
-continueCommand = "continue" ";" . 
+* ifStatement ​= "if" "(" generalCond ")" statementBlock [ "else" statementBlock]. 
+* returnStatement ​= "return" assignable ";" . 
+* whileStatement​ = "while" "(" generalCond ")" statementBlock . 
+* initStatement​ = type id [ assignmentOp assignable ] ";" . 
+* assignStatement​ = id assignmentOp assignable ";" . 
+* functionCall ​= id "(" arguments ")" ";" .
+* breakCommand = "break" ";" .
+* continueCommand = "continue" ";" . 
 
-assignable ​= functionCall [ castOp ] | generalExpr .
-generalExpr ​= multiplicativeExpr {additiveOp multiplicativeExpr} [castOp].
-multiplicativeExpr ​= baseExpr { multiplicativeOp baseExpr } . 
-baseExpr​ = ( number | castableId | nestedExpr ) .
-nestedExpr ​= "(" generalExpr ")" .
+* assignable ​= functionCall [ castOp ] | generalExpr .
+* generalExpr ​= multiplicativeExpr {additiveOp multiplicativeExpr} [castOp].
+* multiplicativeExpr ​= baseExpr { multiplicativeOp baseExpr } . 
+* baseExpr​ = ( number | castableId | nestedExpr ) .
+* nestedExpr ​= "(" generalExpr ")" .
 
-generalCond ​= andCond { orOp andCond } . 
-andCond​ = equalityCond { andOp equalityCond } . 
-equalityCond​ = relationalCond { equalityOp relationalCond } . 
-relationalCond ​= baseCond { relationalOp​ baseCond } . 
-baseCond​ = [ negationOp ] ( nestedCond | castableId | number ) . 
-nestedCond​ = "(" generalCond ")" . 
+* generalCond ​= andCond { orOp andCond } . 
+* andCond​ = equalityCond { andOp equalityCond } . 
+* equalityCond​ = relationalCond { equalityOp relationalCond } . 
+* relationalCond ​= baseCond { relationalOp​ baseCond } . 
+* baseCond​ = [ negationOp ] ( nestedCond | castableId | number ) . 
+* nestedCond​ = "(" generalCond ")" . 
 
-negationOp = "!" . 
-assignmentOp ​= "=" . 
-orOp​= "||" . 
-andOp ​= "&&" . 
-equalityOp​ = "==" | "!=" . 
-relationalOp​ = "<" | ">" | "<=" | ">=" . 
-additiveOp ​= "+" | "-­" . 
+* negationOp = "!" . 
+* assignmentOp ​= "=" . 
+* orOp​= "||" . 
+* andOp ​= "&&" . 
+* equalityOp​ = "==" | "!=" . 
+* relationalOp​ = "<" | ">" | "<=" | ">=" . 
+* additiveOp ​= "+" | "-­" . 
 
 
 ### Visualization of parsing
