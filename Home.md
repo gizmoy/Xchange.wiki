@@ -8,8 +8,7 @@ Exchanges rates are downloaded from the Web.
 
 ### BNF notation of grammar
 
-`
-program ​= { functionDefinition } .
+`program ​= { functionDefinition } .
 
 functionDefinition ​= "function" id "(" parameters ")" statementBlock . 
 parameters ​= [ id { "," id } ] . 
@@ -17,7 +16,10 @@ arguments ​= [ assignable [castOp] { "," assignable [castOp] } ] .
 statementBlock​ = "{" { instructions } "}" . 
 instructions = ifStatement   | returnStatement | whileStatement |  
                initStatement | assignStatement | functionCall   |    
-               breakCommand  | continueCommand | statementBlock 
+               breakCommand  | continueCommand | statementBlock `
+
+
+
 
 
 ifStatement ​= "if" "(" generalCond ")" statementBlock [ "else" statementBlock]. 
